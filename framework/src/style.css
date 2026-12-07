@@ -1,0 +1,37 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: system-ui, sans-serif;
+  background: linear-gradient(135deg,#1a1a2e,#16213e);
+  color: #e0e0e0; min-height: 100vh;
+  display: flex; flex-direction: column;
+}
+.header, .footer { padding: 1rem 2rem; background: rgba(0,0,0,.3); }
+.header h1 { color: #00d4ff; font-size: 1.5rem; }
+.main { flex: 1; display: flex; justify-content: center; align-items: center; padding: 2rem; }
+.auth-form {
+  display: grid; gap: 1rem;
+  width: 100%; max-width: 400px;
+  padding: 2rem; border-radius: 16px;
+  background: rgba(255,255,255,.05);
+}
+.field { display: flex; flex-direction: column; gap: .3rem; }
+.field__label { font-size: .9rem; color: #aaa; }
+.field__input {
+  padding: .75rem; border-radius: 8px; border: 1px solid rgba(255,255,255,.1);
+  background: rgba(0,0,0,.3); color: #fff;
+  transition: border-color .3s, box-shadow .3s;
+}
+.field__input:focus { outline: none; border-color: #00d4ff; box-shadow: 0 0 0 3px rgba(0,212,255,.2); }
+.field__input[aria-invalid="true"] { border-color: #ff4757; }
+.field__error { font-size: .8rem; color: #ff4757; min-height: 1em; }
+.checkbox-row { display: flex; align-items: center; gap: .5rem; }
+.btn {
+  padding: .9rem; border: none; border-radius: 8px;
+  background: linear-gradient(135deg,#00d4ff,#0080ff);
+  color: #000; font-weight: 700; cursor: pointer;
+}
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.msg { text-align: center; font-size: .9rem; }
+.msg--error { color: #ff4757; }
+.msg--success { color: #2ed573; }
+@media (max-width: 480px) { .auth-form { padding: 1.5rem; } }
