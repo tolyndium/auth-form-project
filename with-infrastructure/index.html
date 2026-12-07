@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Авторизация</title>
+  <!-- Путь к стилям теперь ведет в папку src -->
+  <link rel="stylesheet" href="/src/styles.css">
+</head>
+<body>
+  <header class="header">
+    <h1 class="header__title">AuthSystem</h1>
+    <nav class="header__nav" aria-label="Основная навигация">
+      <a href="#" class="header__link">Главная</a>
+    </nav>
+  </header>
+
+  <main class="main">
+    <form class="auth-form" id="authForm" novalidate>
+      <fieldset class="auth-form__social">
+        <legend class="auth-form__legend">Войти через</legend>
+        <button type="button" class="social-btn" aria-label="Войти через Google">G</button>
+        <button type="button" class="social-btn" aria-label="Войти через GitHub">GH</button>
+      </fieldset>
+
+      <div class="auth-form__field">
+        <label for="login" class="auth-form__label">Логин</label>
+        <input type="text" id="login" name="login" class="auth-form__input"
+               required aria-required="true" aria-describedby="loginError" autocomplete="username">
+        <span id="loginError" class="auth-form__error" role="alert" aria-live="polite"></span>
+      </div>
+
+      <div class="auth-form__field">
+        <label for="password" class="auth-form__label">Пароль</label>
+        <input type="password" id="password" name="password" class="auth-form__input"
+               required aria-required="true" aria-describedby="passwordError" autocomplete="current-password">
+        <span id="passwordError" class="auth-form__error" role="alert" aria-live="polite"></span>
+      </div>
+
+      <div class="auth-form__field auth-form__field--checkbox">
+        <input type="checkbox" id="remember" name="remember" class="auth-form__checkbox">
+        <label for="remember" class="auth-form__label auth-form__label--checkbox">Сохранять сессию</label>
+      </div>
+
+      <button type="submit" class="auth-form__submit" id="submitBtn">Войти</button>
+      <p class="auth-form__message" id="globalMessage" aria-live="polite"></p>
+    </form>
+  </main>
+
+  <footer class="footer">
+    <p class="footer__text">&copy; 2026 AuthSystem</p>
+  </footer>
+
+  <canvas id="confetti" class="confetti"></canvas>
+  <!-- Путь к скрипту теперь ведет в папку src и имеет расширение .ts -->
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
